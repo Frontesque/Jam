@@ -6,6 +6,7 @@
 + Fix `/music queue` displaying `[object Object]`
 + Add `/music pause` and `/music resume`
 + Convert command responses to embeds
++ Embed titles show the action, descriptions show track info
 + Show track metadata (title/artist) instead of raw links in playback responses
 
 # 0.6.0

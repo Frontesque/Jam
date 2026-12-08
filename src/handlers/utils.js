@@ -12,10 +12,12 @@ function ran(length) {
   return result;
 }
 
-function embed(description) {
-  return new EmbedBuilder()
+function embed(title, description) {
+  const embed_builder = new EmbedBuilder()
     .setColor(process.env.PRIMARY_COLOR)
-    .setDescription(description);
+    .setTitle(title);
+  if (description) embed_builder.setDescription(description);
+  return embed_builder;
 }
 
 module.exports = {

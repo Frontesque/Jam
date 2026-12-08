@@ -79,7 +79,7 @@ async function play_next_in_queue(interaction, player) {
         const file = await source.download_or_cached(next_song.url, next_song.interaction);
         const meta = await source.metadata(next_song.url).catch(() => null);
         const display = meta?.title ? (meta.artist ? `${meta.title} by ${meta.artist}` : meta.title) : source.normalize_url(next_song.url);
-        next_song.interaction.editReply({ embeds: [embed(`▶️ Playing: ${display}`)] });
+        next_song.interaction.editReply({ embeds: [embed("▶️ Playing", display)] }).catch(() => {});
         play_from_file(player, file);
     } catch (err) {
         console.error("[JAM] Failed to load song:", err);
@@ -127,6 +127,14 @@ function get_queue(interaction) {
     return queue[guild_id];
 }
 
+async function track_description(url) {
+    if (!url) return null;
+    const source = source_for(url);
+    if (!source) return null;
+    const meta = await source.metadata(url).catch(() => null);
+    return meta?.title ? (meta.artist ? `${meta.title} by ${meta.artist}` : meta.title) : source.normalize_url(url);
+}
+
 module.exports = {
     join_voice,
     join_voice_if_required,
@@ -135,6 +143,7 @@ module.exports = {
     get_queue,
     play_next_in_queue,
     source_for,
+    track_description,
     leave,
     queue,
     state,
