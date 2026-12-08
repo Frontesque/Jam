@@ -4,6 +4,7 @@
 + Fix issues with the bot crashing without proper recovery
 + Reorganize internal modules into `src/handlers/`
 + Fix `/music queue` displaying `[object Object]`
++ Add `/music pause` and `/music resume`
 
 # 0.6.0
 + Upgrade dependencies

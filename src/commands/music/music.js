@@ -6,6 +6,8 @@ const subcommands = [
     require('./subcommands/queue'),
     require('./subcommands/skip'),
     require('./subcommands/loop'),
+    require('./subcommands/pause'),
+    require('./subcommands/resume'),
 ];
 
 module.exports = {
@@ -29,7 +31,13 @@ module.exports = {
                 .setDescription('Skip the current song'))
         .addSubcommand(subcommand => subcommand
             .setName('loop')
-                .setDescription('Loop (repeat) the current song. Run again to disable.')),
+                .setDescription('Loop (repeat) the current song. Run again to disable.'))
+        .addSubcommand(subcommand => subcommand
+            .setName('pause')
+                .setDescription('Pause the current song'))
+        .addSubcommand(subcommand => subcommand
+            .setName('resume')
+                .setDescription('Resume the paused song')),
         
     async execute(interaction) {
         const subcommand = interaction.options.getSubcommand();
