@@ -5,6 +5,7 @@
 + Reorganize internal modules into `src/handlers/`
 + Fix `/music queue` displaying `[object Object]`
 + Add `/music pause` and `/music resume`
++ Convert command responses to embeds
 
 # 0.6.0
 + Upgrade dependencies

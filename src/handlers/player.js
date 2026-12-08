@@ -1,6 +1,7 @@
 const { joinVoiceChannel, getVoiceConnection, createAudioPlayer, NoSubscriberBehavior, createAudioResource, StreamType } = require('@discordjs/voice');
 const youtube = require('./youtube');
 const soundcloud = require('./soundcloud');
+const { embed } = require('./utils');
 const fs = require("fs");
 
 function source_for(url) {
@@ -32,7 +33,7 @@ function leave(interaction) {
 function join_voice(interaction) {
     const channel = interaction.member.voice.channel;
     if (!channel) {
-        interaction.reply('You need to join a voice channel first!'); // this should use 'await' but there aren't any lifecycle issues currently.
+        interaction.reply({ embeds: [embed('You need to join a voice channel first!')] }); // this should use 'await' but there aren't any lifecycle issues currently.
         return false;
     };
     const connection = joinVoiceChannel({
@@ -76,11 +77,11 @@ async function play_next_in_queue(interaction, player) {
     try {
         const source = source_for(next_song.url);
         const file = await source.download_or_cached(next_song.url, next_song.interaction);
-        next_song.interaction.editReply(`▶️ Playing: ${source.normalize_url(next_song.url)}`);
+        next_song.interaction.editReply({ embeds: [embed(`▶️ Playing: ${source.normalize_url(next_song.url)}`)] });
         play_from_file(player, file);
     } catch (err) {
         console.error("[JAM] Failed to load song:", err);
-        next_song.interaction.editReply("❌ An error occurred while downloading this song.").catch(() => {});
+        next_song.interaction.editReply({ embeds: [embed("❌ An error occurred while downloading this song.")] }).catch(() => {});
         server_queue.shift(); // Skip the failed song, even when looping
         return play_next_in_queue(interaction, player);
     }

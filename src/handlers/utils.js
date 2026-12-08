@@ -1,3 +1,5 @@
+const { EmbedBuilder } = require('discord.js');
+
 function ran(length) {
   let result = '';
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -10,6 +12,13 @@ function ran(length) {
   return result;
 }
 
+function embed(description) {
+  return new EmbedBuilder()
+    .setColor(process.env.PRIMARY_COLOR)
+    .setDescription(description);
+}
+
 module.exports = {
   ran,
+  embed,
 };
