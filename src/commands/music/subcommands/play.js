@@ -1,5 +1,5 @@
 const { MessageFlags } = require('discord.js');
-const jam = require("./_player");
+const jam = require("../../../handlers/player");
 
 module.exports = {
     name: "play",

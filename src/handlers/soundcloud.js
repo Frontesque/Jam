@@ -1,7 +1,7 @@
 const YTDlpWrap = require('yt-dlp-wrap').default;
 const fs = require("fs");
-const utils = require('../../../handlers/utils');
-const ffwrap = require("./_ffmpeg");
+const utils = require('./utils');
+const ffwrap = require("./ffmpeg");
 
 //---   STATIC VARIABLE   ---//
 const CACHE_FOLDER = "cache/soundcloud";

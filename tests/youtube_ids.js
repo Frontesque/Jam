@@ -5,7 +5,7 @@ let urls = [
     "https://www.youtube.com/watch?v=dZ1iKGSdeyI&list=PLhdA3Q2I9YLYNS-5GiRUqMOhSplSOiize"
 ]
 
-const youtube = require("../src/commands/music/subcommands/_youtube");
+const youtube = require("../src/handlers/youtube");
 
 for (const i in urls) {
     const test = urls[i];

@@ -1,6 +1,6 @@
 const { joinVoiceChannel, getVoiceConnection, createAudioPlayer, NoSubscriberBehavior, createAudioResource, StreamType } = require('@discordjs/voice');
-const youtube = require('./_youtube');
-const soundcloud = require('./_soundcloud');
+const youtube = require('./youtube');
+const soundcloud = require('./soundcloud');
 const fs = require("fs");
 
 function source_for(url) {

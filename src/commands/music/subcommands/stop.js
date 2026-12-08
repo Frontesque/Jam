@@ -1,4 +1,4 @@
-const jam = require("./_player");
+const jam = require("../../../handlers/player");
 
 module.exports = {
     name: "stop",
