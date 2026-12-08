@@ -5,10 +5,10 @@ module.exports = {
     execute: async (interaction) => {
         if (jam.state[interaction.member.voice.channel.guild.id].loop == true) {
             jam.state[interaction.member.voice.channel.guild.id].loop = false;
-            interaction.reply("▶️ Loop Disabled!")
+            await interaction.reply("▶️ Loop Disabled!")
         } else {
             jam.state[interaction.member.voice.channel.guild.id].loop = true;
-            interaction.reply("🔂 Loop Enabled!")
+            await interaction.reply("🔂 Loop Enabled!")
         }
     }
 }

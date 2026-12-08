@@ -6,6 +6,6 @@ module.exports = {
         const player = jam.state[interaction.member.voice.channel.guild.id].player;
         jam.queue[interaction.member.voice.channel.guild.id].shift();
         jam.play_next_in_queue(interaction, player);
-        interaction.reply("⏩ Skipped!")
+        await interaction.reply("⏩ Skipped!")
     }
 }

@@ -32,7 +32,7 @@ function leave(interaction) {
 function join_voice(interaction) {
     const channel = interaction.member.voice.channel;
     if (!channel) {
-        interaction.reply('You need to join a voice channel first!');
+        interaction.reply('You need to join a voice channel first!'); // this should use 'await' but there aren't any lifecycle issues currently.
         return false;
     };
     const connection = joinVoiceChannel({

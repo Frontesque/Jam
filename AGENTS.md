@@ -5,7 +5,7 @@ Jam: a self-contained Discord music bot (discord.js v14, @discordjs/voice). Plai
 ## Commands
 
 - Install: `npm ci`
-- Run: `npm start` — **must be run from the repo root**: the yt-dlp binary path (`./yt-dlp`) and cache dirs are resolved relative to the process CWD, not the module location.
+- Run: `npm start` — **must be run from the repo root**: the yt-dlp binary path (`./yt-dlp`) and cache dirs are resolved relative to the process CWD, not the module location. Run exactly one instance: two processes sharing the bot token fight over interaction responses and crash with `10062 Unknown interaction`.
 - Tests: none automated. `tests/` holds ad-hoc scripts, e.g. `node tests/youtube_ids.js`.
 
 ## Environment & external dependencies

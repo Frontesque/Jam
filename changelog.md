@@ -1,3 +1,8 @@
+# 0.7.0
++ Upgrade dependencies
++ Fix lifecycle issues
++ Fix issues with the bot crashing without proper recovery
+
 # 0.4.0
 + Upgrade dependencies
 + Add `/music skip`
