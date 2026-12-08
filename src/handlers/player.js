@@ -1,6 +1,6 @@
 const { joinVoiceChannel, getVoiceConnection, createAudioPlayer, NoSubscriberBehavior, createAudioResource, StreamType } = require('@discordjs/voice');
-const youtube = require('./youtube');
-const soundcloud = require('./soundcloud');
+const youtube = require('../sources/youtube');
+const soundcloud = require('../sources/soundcloud');
 const { embed } = require('./utils');
 const fs = require("fs");
 
@@ -77,7 +77,9 @@ async function play_next_in_queue(interaction, player) {
     try {
         const source = source_for(next_song.url);
         const file = await source.download_or_cached(next_song.url, next_song.interaction);
-        next_song.interaction.editReply({ embeds: [embed(`▶️ Playing: ${source.normalize_url(next_song.url)}`)] });
+        const meta = await source.metadata(next_song.url).catch(() => null);
+        const display = meta?.title ? (meta.artist ? `${meta.title} by ${meta.artist}` : meta.title) : source.normalize_url(next_song.url);
+        next_song.interaction.editReply({ embeds: [embed(`▶️ Playing: ${display}`)] });
         play_from_file(player, file);
     } catch (err) {
         console.error("[JAM] Failed to load song:", err);

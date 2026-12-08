@@ -19,11 +19,11 @@ Jam: a self-contained Discord music bot (discord.js v14, @discordjs/voice). Plai
 ## Architecture
 
 - Command auto-discovery: `src/handlers/command_handler.js` and `command_register.js` scan `src/commands/<category>/*.js` **one level deep** and register any file exporting `{ data, execute }`. Adding a file there + restarting makes it a live slash command.
-- `src/commands/music/subcommands/` is NOT auto-scanned; `music.js` requires its subcommand files manually. Internal helpers (`youtube`, `soundcloud`, `ffmpeg`, `player`) live in `src/handlers/` alongside `utils.js`.
+- `src/commands/music/subcommands/` is NOT auto-scanned; `music.js` requires its subcommand files manually. Source modules (`youtube.js`, `soundcloud.js`) live in `src/sources/` and expose the same API (`id_from_url`, `normalize_url`, `download_or_cached`, `metadata`); `ffmpeg.js`, `player.js`, `utils.js`, and the command handlers live in `src/handlers/` alongside them.
 - Command responses are Discord embeds: use `embed(text)` from `src/handlers/utils.js` (colored via `PRIMARY_COLOR`), e.g. `interaction.reply({ embeds: [embed("...")] })`.
 - Every startup re-PUTs all commands globally via REST (`Routes.applicationCommands`), so command-definition changes take effect on restart but global propagation can be slow.
 - Playback pipeline: `youtube.js`/`soundcloud.js` download bestaudio via yt-dlp → `ffmpeg.js` converts to Opus-in-Ogg → `player.js` streams the file with `StreamType.OggOpus`. If you change the ffmpeg output format, keep the player's `StreamType` in sync.
-- Audio cache: `cache/youtube/` and `cache/soundcloud/`, filenames `<id>_jamcache_<random>.ogg`. Cache hits match on the filename prefix before `_jamcache_`; delete cache files to force a re-download.
+- Audio cache: `cache/youtube/` and `cache/soundcloud/`, filenames `<id>_jamcache_<random>.ogg`. Track metadata is cached alongside as `<id>.meta.json` (`{ title, artist }`, fetched via `yt-dlp -J` on first play). Cache hits match on the filename prefix before `_jamcache_`; delete cache files to force a re-download.
 - Per-guild playback state is module-level in-memory (`queue`/`state` in `player.js`) — lost on restart.
 - Voice E2EE uses `@snazzah/davey` native bindings (platform-specific optional deps); install dependencies on the platform you deploy to.
 

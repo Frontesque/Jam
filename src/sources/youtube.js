@@ -1,7 +1,7 @@
 const YTDlpWrap = require('yt-dlp-wrap').default;
 const fs = require("fs");
-const utils = require('./utils');
-const ffwrap = require("./ffmpeg");
+const utils = require('../handlers/utils');
+const ffwrap = require("../handlers/ffmpeg");
 
 //---   STATIC VARIABLE   ---//
 const CACHE_FOLDER = "cache/youtube";
@@ -86,6 +86,26 @@ function file_in_cache(url) {
     }
 }
 
+async function metadata(url) {
+    const id = id_from_url(url);
+    if (!id) return null;
+    const meta_file = CACHE_FOLDER + "/" + id + ".meta.json";
+    if (fs.existsSync(meta_file)) {
+        try {
+            return JSON.parse(fs.readFileSync(meta_file, "utf8"));
+        } catch (err) {
+            console.error("[JAM] Failed to read metadata cache:", meta_file);
+        }
+    }
+    const ytDlpWrap = new YTDlpWrap('./yt-dlp');
+    const stdout = await ytDlpWrap.execPromise([ normalize_url(url), '-J', '--js-runtimes', 'node' ]);
+    const info = JSON.parse(stdout);
+    const meta = { title: info.title, artist: info.artist || info.uploader || null };
+    fs.writeFileSync(meta_file, JSON.stringify(meta));
+    console.log("[JAM] Metadata cached:", meta_file);
+    return meta;
+}
+
 module.exports = {
     initialize,
     normalize_url,
@@ -94,6 +114,7 @@ module.exports = {
     id_from_url,
     file_in_cache,
     download_or_cached,
+    metadata,
 }
 
 // initialize();

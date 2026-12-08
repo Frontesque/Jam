@@ -2,10 +2,11 @@
 + Upgrade dependencies
 + Fix lifecycle issues
 + Fix issues with the bot crashing without proper recovery
-+ Reorganize internal modules into `src/handlers/`
++ Reorganize internal modules into `src/handlers/` and `src/sources/`
 + Fix `/music queue` displaying `[object Object]`
 + Add `/music pause` and `/music resume`
 + Convert command responses to embeds
++ Show track metadata (title/artist) instead of raw links in playback responses
 
 # 0.6.0
 + Upgrade dependencies
