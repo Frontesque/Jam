@@ -52,9 +52,9 @@ async function url_download(url) {
 }
 
 async function url_download_ogg(url, interaction) {
-    if (interaction) interaction.editReply("⬇️ Downloading...");
+    if (interaction) interaction.editReply("⬇️ Downloading...").catch(() => {});
     const raw = await url_download(url);
-    if (interaction) interaction.editReply("🔁 Converting...");
+    if (interaction) interaction.editReply("🔁 Converting...").catch(() => {});
     try {
         return await ffwrap.webm_to_ogg(raw);
     } finally {
